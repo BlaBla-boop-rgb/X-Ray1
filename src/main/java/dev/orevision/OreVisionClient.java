@@ -110,14 +110,14 @@ public class OreVisionClient implements ClientModInitializer {
 
 	private static void onTick(Minecraft mc) {
 		while (openKey.consumeClick()) {
-			if (mc.screen == null) {
+			if (mc.gui.screen() == null) {
 				openScreenNextTick = true;
 			}
 		}
 
 		if (openScreenNextTick) {
 			openScreenNextTick = false;
-			mc.setScreen(new OreVisionScreen());
+			mc.gui.setScreen(new OreVisionScreen());
 		}
 
 		if (!active || mc.level == null || mc.player == null) {
@@ -188,7 +188,7 @@ public class OreVisionClient implements ClientModInitializer {
 	private static void onHud(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
 		Minecraft mc = Minecraft.getInstance();
 
-		if (!active || !hud || mc.player == null || mc.level == null || mc.options.hideGui) {
+		if (!active || !hud || mc.player == null || mc.level == null) {
 			return;
 		}
 
